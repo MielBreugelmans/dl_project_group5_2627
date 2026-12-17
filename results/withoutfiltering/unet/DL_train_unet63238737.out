@@ -1,0 +1,169 @@
+Python:
+Python 3.14.2
+Torch:
+2.14.1+cu126
+CUDA:
+True
+Run: unet_do0.0_flip1_rot1_rm1 | settings: {'dropout': 0.0, 'flip': True, 'rot90': True, 'remove_uncertain': True}
+cuda
+UNet(
+  (e11): Conv3d(1, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (e12): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (pool1): MaxPool3d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (e21): Conv3d(64, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (e22): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (pool2): MaxPool3d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (e31): Conv3d(128, 256, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (e32): Conv3d(256, 256, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (pool3): MaxPool3d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (e41): Conv3d(256, 512, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (e42): Conv3d(512, 512, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (pool4): MaxPool3d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (e51): Conv3d(512, 1024, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (e52): Conv3d(1024, 1024, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (upconv1): ConvTranspose3d(1024, 512, kernel_size=(2, 2, 2), stride=(2, 2, 2))
+  (d11): Conv3d(1024, 512, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (d12): Conv3d(512, 512, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (upconv2): ConvTranspose3d(512, 256, kernel_size=(2, 2, 2), stride=(2, 2, 2), output_padding=(1, 0, 0))
+  (d21): Conv3d(512, 256, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (d22): Conv3d(256, 256, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (upconv3): ConvTranspose3d(256, 128, kernel_size=(2, 2, 2), stride=(2, 2, 2))
+  (d31): Conv3d(256, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (d32): Conv3d(128, 128, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (upconv4): ConvTranspose3d(128, 64, kernel_size=(2, 2, 2), stride=(2, 2, 2))
+  (d41): Conv3d(128, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (d42): Conv3d(64, 64, kernel_size=(3, 3, 3), stride=(1, 1, 1), padding=(1, 1, 1))
+  (pool_out): AdaptiveAvgPool3d(output_size=1)
+  (dropout): Dropout(p=0.0, inplace=False)
+  (outconv): Linear(in_features=64, out_features=1, bias=True)
+)
+2651 nodules total, 1370 ambiguous
+Patiënts: 631 112 132
+Samples: 915 327 464
+Ambiguous in test: 249
+Amount positief: 0.3038251366120219 0.5412844036697247 0.4892241379310345
+Train mean/std used: 0.3124 / 0.2955
+Train after: -1.2270442084627575e-07 0.999996542930603
+Val after:   0.03525729849934578 1.0158798694610596
+Epoch 0 | train loss 0.6278 | val loss 0.8569 | val AUPRC 0.5808 | lr 0.000100
+Epoch 1 | train loss 0.6062 | val loss 0.8452 | val AUPRC 0.5834 | lr 0.000100
+Epoch 2 | train loss 0.6050 | val loss 0.8955 | val AUPRC 0.5802 | lr 0.000100
+Epoch 3 | train loss 0.6055 | val loss 0.8807 | val AUPRC 0.5805 | lr 0.000100
+Epoch 4 | train loss 0.6004 | val loss 0.7761 | val AUPRC 0.5959 | lr 0.000100
+Epoch 5 | train loss 0.5922 | val loss 0.7431 | val AUPRC 0.6198 | lr 0.000100
+Epoch 6 | train loss 0.5743 | val loss 0.9465 | val AUPRC 0.6186 | lr 0.000100
+Epoch 7 | train loss 0.5731 | val loss 0.8506 | val AUPRC 0.6247 | lr 0.000100
+Epoch 8 | train loss 0.5546 | val loss 0.9378 | val AUPRC 0.6210 | lr 0.000100
+Epoch 9 | train loss 0.5579 | val loss 0.9121 | val AUPRC 0.6264 | lr 0.000100
+Epoch 10 | train loss 0.5527 | val loss 0.7708 | val AUPRC 0.6308 | lr 0.000100
+Epoch 11 | train loss 0.5505 | val loss 0.7619 | val AUPRC 0.6269 | lr 0.000100
+Epoch 12 | train loss 0.5621 | val loss 0.7904 | val AUPRC 0.6270 | lr 0.000100
+Epoch 13 | train loss 0.5735 | val loss 0.8969 | val AUPRC 0.6261 | lr 0.000100
+Epoch 14 | train loss 0.5556 | val loss 0.8860 | val AUPRC 0.6237 | lr 0.000050
+Epoch 15 | train loss 0.5440 | val loss 0.8772 | val AUPRC 0.6246 | lr 0.000050
+Epoch 16 | train loss 0.5476 | val loss 0.8054 | val AUPRC 0.6254 | lr 0.000050
+Epoch 17 | train loss 0.5414 | val loss 0.9814 | val AUPRC 0.6305 | lr 0.000050
+Epoch 18 | train loss 0.5463 | val loss 0.8736 | val AUPRC 0.6373 | lr 0.000050
+Epoch 19 | train loss 0.5489 | val loss 0.8954 | val AUPRC 0.6345 | lr 0.000050
+Epoch 20 | train loss 0.5341 | val loss 0.7938 | val AUPRC 0.6349 | lr 0.000050
+Epoch 21 | train loss 0.5375 | val loss 0.9370 | val AUPRC 0.6345 | lr 0.000050
+Epoch 22 | train loss 0.5448 | val loss 0.8963 | val AUPRC 0.6438 | lr 0.000050
+Epoch 23 | train loss 0.5421 | val loss 1.0010 | val AUPRC 0.6450 | lr 0.000050
+Epoch 24 | train loss 0.5380 | val loss 0.9516 | val AUPRC 0.6491 | lr 0.000050
+Epoch 25 | train loss 0.5437 | val loss 0.9100 | val AUPRC 0.6352 | lr 0.000050
+Epoch 26 | train loss 0.5223 | val loss 0.8402 | val AUPRC 0.6544 | lr 0.000050
+Epoch 27 | train loss 0.5021 | val loss 0.9323 | val AUPRC 0.6641 | lr 0.000050
+Epoch 28 | train loss 0.4951 | val loss 0.7647 | val AUPRC 0.7012 | lr 0.000050
+Epoch 29 | train loss 0.4790 | val loss 0.8109 | val AUPRC 0.7023 | lr 0.000050
+Epoch 30 | train loss 0.4383 | val loss 1.1119 | val AUPRC 0.7094 | lr 0.000050
+Epoch 31 | train loss 0.4599 | val loss 1.0963 | val AUPRC 0.7034 | lr 0.000050
+Epoch 32 | train loss 0.4029 | val loss 0.9118 | val AUPRC 0.7283 | lr 0.000050
+Epoch 33 | train loss 0.4058 | val loss 0.9596 | val AUPRC 0.7459 | lr 0.000050
+Epoch 34 | train loss 0.3801 | val loss 0.7677 | val AUPRC 0.7427 | lr 0.000050
+Epoch 35 | train loss 0.3551 | val loss 1.2444 | val AUPRC 0.7434 | lr 0.000050
+Epoch 36 | train loss 0.3903 | val loss 0.7404 | val AUPRC 0.7575 | lr 0.000050
+Epoch 37 | train loss 0.3516 | val loss 0.9228 | val AUPRC 0.7656 | lr 0.000050
+Epoch 38 | train loss 0.3561 | val loss 1.4662 | val AUPRC 0.7350 | lr 0.000050
+Epoch 39 | train loss 0.3147 | val loss 1.3912 | val AUPRC 0.7177 | lr 0.000050
+Epoch 40 | train loss 0.3109 | val loss 0.9635 | val AUPRC 0.7362 | lr 0.000050
+Epoch 41 | train loss 0.3400 | val loss 1.0997 | val AUPRC 0.7648 | lr 0.000025
+Epoch 42 | train loss 0.2875 | val loss 1.3306 | val AUPRC 0.7610 | lr 0.000025
+Epoch 43 | train loss 0.3092 | val loss 1.0555 | val AUPRC 0.7623 | lr 0.000025
+Epoch 44 | train loss 0.2630 | val loss 0.9934 | val AUPRC 0.7786 | lr 0.000025
+Epoch 45 | train loss 0.2683 | val loss 0.9395 | val AUPRC 0.7811 | lr 0.000025
+Epoch 46 | train loss 0.2764 | val loss 1.7649 | val AUPRC 0.7597 | lr 0.000025
+Epoch 47 | train loss 0.3063 | val loss 1.1371 | val AUPRC 0.7733 | lr 0.000025
+Epoch 48 | train loss 0.2793 | val loss 1.3313 | val AUPRC 0.7701 | lr 0.000025
+Epoch 49 | train loss 0.2761 | val loss 1.0592 | val AUPRC 0.7819 | lr 0.000025
+Epoch 50 | train loss 0.2812 | val loss 0.9952 | val AUPRC 0.7736 | lr 0.000025
+Epoch 51 | train loss 0.2611 | val loss 0.8508 | val AUPRC 0.7804 | lr 0.000025
+Epoch 52 | train loss 0.2543 | val loss 1.1866 | val AUPRC 0.7767 | lr 0.000025
+Epoch 53 | train loss 0.2589 | val loss 1.4210 | val AUPRC 0.7735 | lr 0.000013
+Epoch 54 | train loss 0.2671 | val loss 1.0529 | val AUPRC 0.7861 | lr 0.000013
+Epoch 55 | train loss 0.2480 | val loss 0.9833 | val AUPRC 0.7759 | lr 0.000013
+Epoch 56 | train loss 0.2381 | val loss 0.8976 | val AUPRC 0.7800 | lr 0.000013
+Epoch 57 | train loss 0.2346 | val loss 1.3258 | val AUPRC 0.7753 | lr 0.000013
+Epoch 58 | train loss 0.2579 | val loss 1.0510 | val AUPRC 0.7801 | lr 0.000006
+Epoch 59 | train loss 0.2354 | val loss 1.0155 | val AUPRC 0.7854 | lr 0.000006
+Epoch 60 | train loss 0.2272 | val loss 0.9775 | val AUPRC 0.7843 | lr 0.000006
+Epoch 61 | train loss 0.2312 | val loss 1.0427 | val AUPRC 0.7857 | lr 0.000006
+Epoch 62 | train loss 0.2345 | val loss 1.0547 | val AUPRC 0.7864 | lr 0.000006
+Epoch 63 | train loss 0.2476 | val loss 1.0304 | val AUPRC 0.7890 | lr 0.000006
+Epoch 64 | train loss 0.2255 | val loss 1.0788 | val AUPRC 0.7847 | lr 0.000006
+Epoch 65 | train loss 0.2304 | val loss 1.0344 | val AUPRC 0.7860 | lr 0.000006
+Epoch 66 | train loss 0.2306 | val loss 0.9185 | val AUPRC 0.7832 | lr 0.000006
+Epoch 67 | train loss 0.2323 | val loss 1.1566 | val AUPRC 0.7857 | lr 0.000003
+Epoch 68 | train loss 0.2406 | val loss 1.0468 | val AUPRC 0.7854 | lr 0.000003
+Epoch 69 | train loss 0.2376 | val loss 1.0264 | val AUPRC 0.7862 | lr 0.000003
+Epoch 70 | train loss 0.2245 | val loss 1.0940 | val AUPRC 0.7882 | lr 0.000003
+Epoch 71 | train loss 0.2393 | val loss 1.0944 | val AUPRC 0.7882 | lr 0.000002
+Epoch 72 | train loss 0.2260 | val loss 1.0900 | val AUPRC 0.7880 | lr 0.000002
+Epoch 73 | train loss 0.2168 | val loss 1.1169 | val AUPRC 0.7878 | lr 0.000002
+Epoch 74 | train loss 0.2225 | val loss 1.1028 | val AUPRC 0.7888 | lr 0.000002
+Epoch 75 | train loss 0.2243 | val loss 1.0943 | val AUPRC 0.7883 | lr 0.000001
+Epoch 76 | train loss 0.2327 | val loss 1.1135 | val AUPRC 0.7892 | lr 0.000001
+Epoch 77 | train loss 0.2278 | val loss 1.0738 | val AUPRC 0.7885 | lr 0.000001
+Epoch 78 | train loss 0.2265 | val loss 1.0674 | val AUPRC 0.7876 | lr 0.000001
+Epoch 79 | train loss 0.2233 | val loss 1.0536 | val AUPRC 0.7860 | lr 0.000001
+Epoch 80 | train loss 0.2254 | val loss 1.0779 | val AUPRC 0.7885 | lr 0.000000
+Epoch 81 | train loss 0.2190 | val loss 1.0761 | val AUPRC 0.7882 | lr 0.000000
+Epoch 82 | train loss 0.2230 | val loss 1.0793 | val AUPRC 0.7885 | lr 0.000000
+Epoch 83 | train loss 0.2224 | val loss 1.0869 | val AUPRC 0.7890 | lr 0.000000
+Epoch 84 | train loss 0.2209 | val loss 1.0823 | val AUPRC 0.7890 | lr 0.000000
+Epoch 85 | train loss 0.2214 | val loss 1.0857 | val AUPRC 0.7888 | lr 0.000000
+Epoch 86 | train loss 0.2184 | val loss 1.0801 | val AUPRC 0.7888 | lr 0.000000
+Epoch 87 | train loss 0.2193 | val loss 1.0791 | val AUPRC 0.7889 | lr 0.000000
+Epoch 88 | train loss 0.2218 | val loss 1.0754 | val AUPRC 0.7889 | lr 0.000000
+Epoch 89 | train loss 0.2207 | val loss 1.0789 | val AUPRC 0.7890 | lr 0.000000
+Epoch 90 | train loss 0.2247 | val loss 1.0771 | val AUPRC 0.7890 | lr 0.000000
+Epoch 91 | train loss 0.2212 | val loss 1.0760 | val AUPRC 0.7891 | lr 0.000000
+Epoch 92 | train loss 0.2201 | val loss 1.0765 | val AUPRC 0.7893 | lr 0.000000
+Epoch 93 | train loss 0.2215 | val loss 1.0785 | val AUPRC 0.7892 | lr 0.000000
+Epoch 94 | train loss 0.2187 | val loss 1.0778 | val AUPRC 0.7892 | lr 0.000000
+Epoch 95 | train loss 0.2231 | val loss 1.0792 | val AUPRC 0.7893 | lr 0.000000
+Epoch 96 | train loss 0.2246 | val loss 1.0804 | val AUPRC 0.7891 | lr 0.000000
+Epoch 97 | train loss 0.2238 | val loss 1.0817 | val AUPRC 0.7890 | lr 0.000000
+Epoch 98 | train loss 0.2175 | val loss 1.0822 | val AUPRC 0.7891 | lr 0.000000
+Epoch 99 | train loss 0.2156 | val loss 1.0820 | val AUPRC 0.7890 | lr 0.000000
+Train time on cuda: 402.070 seconds
+Best epoch 95, val AUPRC 0.7893
+Threshold chosen on val: 0.041702714
+Predicted 'Bad': 284
+Real 'Bad': 227
+Shape: (464,) (464,)
+AUPRC:  0.736069283837351
+Random Baseline ('Bad' %): 0.4892
+Accuracy: 0.5926724137931034
+[[114 123]
+ [ 66 161]]
+              precision    recall  f1-score   support
+
+        good       0.63      0.48      0.55       237
+         bad       0.57      0.71      0.63       227
+
+    accuracy                           0.59       464
+   macro avg       0.60      0.60      0.59       464
+weighted avg       0.60      0.59      0.59       464
+
+Saved to unet_do0.0_flip1_rot1_rm1_best.pt
+Test AUPRC: 0.7361 ± 0.0315  95% CI [0.6734 - 0.7971]
